@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d0907" />
+    <meta
+      name="description"
+      content="Vote in real time for your favorite specialty coffee roast and watch live tastings update across every screen."
+    />
+    <title>Roast &amp; Reign — Live Specialty Coffee Leaderboard</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Playfair+Display:ital,wght@0,500..700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient-backdrop" aria-hidden="true">
+      <div class="hero-glow"></div>
+      <div class="steam-field" id="steamField"></div>
+    </div>
+
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-top-bar">
+          <p class="brand-eyebrow">Roast &amp; Reign &middot; Reserve Tasting Bar</p>
+
+          <div class="telemetry-cluster" role="region" aria-label="Live connection status">
+            <div
+              class="status-pill is-reconnecting"
+              id="connectionStatus"
+              role="status"
+              aria-live="polite"
+            >
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-label" id="connectionLabel">Reconnecting</span>
+            </div>
+
+            <div class="online-pill" aria-live="polite">
+              <span class="online-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+              <span><strong id="onlineCount">1</strong> online</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <h1>Which coffee reigns supreme?</h1>
+          <p class="hero-subtitle">
+            Cast your ballot for tonight&rsquo;s house pour. Every vote persists immediately and
+            syncs live across every table in the room.
+          </p>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent">
+        <section aria-labelledby="boardHeading">
+          <div class="section-header">
+            <h2 id="boardHeading" class="section-eyebrow">Live Tasting Standings</h2>
+            <p class="section-meta">Sorted in real time by total votes</p>
+          </div>
+
+          <div class="coffee-grid" id="coffeeGrid" aria-live="polite" aria-busy="true">
+            <div class="loading-state" id="loadingState">
+              <span class="spinner-ring" aria-hidden="true"></span>
+              <span>Pouring live tasting board&hellip;</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p class="footer-total">
+            <span class="footer-label">Total votes cast</span>
+            <strong class="footer-value" id="totalVotesCount" aria-live="polite">0</strong>
+          </p>
+          <p class="footer-note">Small-batch leaderboard &middot; Real-time cellar sync</p>
+        </div>
+      </footer>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
